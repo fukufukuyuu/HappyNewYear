@@ -57,7 +57,8 @@ a { color: inherit; text-decoration: none; }
 .card-3d-stage:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 12px; }
 .card-body { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .85s cubic-bezier(.2,.7,.16,1); will-change: transform; animation: card-float 6.4s ease-in-out infinite; }
 .card-body.auto-rotating,.card-body.is-dragging { transition: none; }
-.card-face { position: absolute; inset: 0; overflow: hidden; border: 1px solid #e4d5b1; border-radius: 3px; background: #fdf9f0; backface-visibility: hidden; box-shadow: 0 24px 42px rgba(65,51,31,.17),0 4px 11px rgba(69,53,31,.11); }
+.card-face { position: absolute; inset: 0; overflow: hidden; border: 1px solid #e4d5b1; border-radius: 3px; background: #fdf9f0; -webkit-backface-visibility: hidden; backface-visibility: hidden; box-shadow: 0 24px 42px rgba(65,51,31,.17),0 4px 11px rgba(69,53,31,.11); }
+.card-face.is-inactive-face { visibility: hidden; }
 .card-face::before { z-index: 2; position: absolute; inset: 8px; border: 1px solid rgba(191,155,82,.75); pointer-events: none; content: ""; }
 .card-back-face { transform: rotateY(180deg); }
 .card-gold-edge { z-index: 3; position: absolute; inset: 2px; border: 1px solid rgba(212,184,121,.45); pointer-events: none; }

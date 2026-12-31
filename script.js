@@ -3,6 +3,8 @@ const cardBody = document.querySelector("#card-body");
 const autoToggle = document.querySelector("#auto-toggle");
 const autoState = document.querySelector("#auto-state");
 const faceButtons = [...document.querySelectorAll("[data-face]")];
+const frontFace = document.querySelector(".card-front-face");
+const backFace = document.querySelector(".card-back-face");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let angle = 0;
@@ -24,6 +26,8 @@ function setAngle(nextAngle) {
   angle = nextAngle;
   cardBody.style.transform = `rotateY(${angle}deg) rotateZ(-3deg)`;
   const face = visibleFace();
+  frontFace.classList.toggle("is-inactive-face", face !== "front");
+  backFace.classList.toggle("is-inactive-face", face !== "back");
   if (face === renderedFace) return;
   renderedFace = face;
   card.setAttribute("aria-label", `年賀状カード。現在は${face === "front" ? "表" : "裏"}面です。クリックすると裏返します。`);
